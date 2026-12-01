@@ -1,0 +1,11 @@
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const inventory=await readFile(new URL('../screen-inventory.js',import.meta.url),'utf8');
+const additions=await readFile(new URL('../review-inventory.js',import.meta.url),'utf8');
+const context=vm.createContext({});
+vm.runInContext(inventory+'\n'+additions+'\nglobalThis.groups=SCREENFIT_GROUPS;globalThis.comparisons=REVIEW_COMPARISONS;',context);
+const entries=context.groups.flatMap(g=>g.screens),ids=new Set(entries.map(e=>e[0]));
+assert.equal(ids.size,entries.length,'permalinks must be unique');
+for(const pair of context.comparisons)assert.ok(ids.has(pair[2]),pair[0]+' comparison target exists');
+console.log(`${entries.length} unique screen states in ${context.groups.length} flows; ${context.comparisons.length} valid comparison pairs.`);

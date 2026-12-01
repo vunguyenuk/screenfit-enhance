@@ -1,0 +1,116 @@
+/* One contrast hierarchy for every ScreenFit flow.
+   Azure comes from Sleepyal. Other source colors are reserved for meaningful
+   states and artwork, rather than separate surfaces for each feature. */
+:root{
+ --sf-bg:#edf4f9;
+ --sf-surface:#fbfcfd;
+ --sf-inset:#e7eff5;
+ --sf-border:#cedae3;
+ --sf-text:#141517;
+ --sf-secondary:#5b6065;
+ --sf-action:#141517;
+ --sf-on-strong:#ffffff;
+ --sf-accent:#9ccaf4;
+ --sf-accent-strong:#141517;
+ --sf-success:#2e6154;
+ --sf-success-soft:#e4efea;
+ --sf-danger:#8e4035;
+ --sf-danger-soft:#f9e9e5;
+ --sf-focus:#23323f;
+ --ink:var(--sf-text);--paper:var(--sf-surface);--soft:var(--sf-inset);
+ --blue:var(--sf-accent);--mint:var(--sf-success-soft);--peach:var(--sf-danger-soft);
+ --subtle:var(--sf-secondary);--text-muted:var(--sf-secondary);--focus-ring:var(--sf-accent-strong)
+}
+body{color:var(--sf-text)}
+.device,.app-scroll,.status-bar{background:var(--sf-bg);color:var(--sf-text)}
+.app-scroll{background:linear-gradient(180deg,#e4eff8 0,var(--sf-bg) 340px)}
+.card,.focus-sheet,.dialog,.reminder-example{background:var(--sf-surface);color:var(--sf-text)}
+.page-heading h1,.onboarding-screen>h1,.blocking-screen>h1,.pro-screen>h1{color:var(--sf-text)}
+.page-heading h1>span,.onboarding-screen>h1>span,.blocking-screen>h1>span,.pro-screen>h1>span{color:var(--sf-secondary)}
+.card-caption,.micro-label,.progress-meta,.fine-print,.dialog-note,.form-hint,.native-label{color:var(--sf-secondary)!important}
+.button,.focus-launch,.small-pill,.mobile-nav{background:var(--sf-action);color:var(--sf-on-strong)}
+.button.secondary{background:var(--sf-inset);color:var(--sf-text)}
+.text-button,.button.text-button{background:transparent;color:var(--sf-accent-strong)}
+.button.destructive-text,.destructive-text{background:transparent;color:var(--sf-danger)}
+.button:disabled{opacity:1;background:var(--sf-inset);color:var(--sf-secondary)}
+/* Shared chip: same fill, icon weight, text contrast and height. */
+.app-header{gap:8px}
+.header-streak,.header-xp{display:flex;align-items:center;gap:6px;min-height:40px;padding:9px 12px;border:1px solid var(--sf-border);border-radius:30px;background:var(--sf-surface);color:var(--sf-text);font-size:13px;font-weight:500}
+.header-streak{margin-left:auto}
+.header-streak svg,.header-xp svg{width:19px;height:19px;stroke-width:1.8;color:var(--sf-text)}
+/* All icon containers have the same surface and foreground. */
+.pastel-orb,.pastel-orb.blue,.pastel-orb.mint,.pastel-orb.peach,.setting-icon,.setting-icon.blue,.setting-icon.mint,.setting-icon.peach,.flow-symbol,.flow-symbol.mint,.group-empty-icon{background:var(--sf-inset);color:var(--sf-accent-strong)}
+.pastel-orb svg,.setting-icon svg{width:23px;height:23px;stroke-width:1.8}
+.flow-details>div>svg,.onboarding-benefits>div>svg{color:var(--sf-accent-strong)}
+/* Surface hierarchy is consistent across Home, streak, pets and Pro. */
+.pledge-card,.streak-strip,.streak-hero,.pet-card,.quest-card,.active-block,.hatch-reveal,.owl-detail,.pro-features,.result-card,.gift-card{background:var(--sf-surface);color:var(--sf-text);border:0}
+.pledge-card{border:1px solid var(--sf-border)}
+.pledge-card .card-caption,.pledge-card small,.pledge-used,.streak-strip small,.streak-hero p,.streak-hero>strong small,.pet-card p,.quest-card p,.hatch-reveal p{color:var(--sf-secondary)}
+.streak-hero>strong,.time-blocked strong{color:var(--sf-text)}
+.pledge-goal,.streak-speed,.focus-progress-row,.focus-message,.mini-stat,.completion-stats>div{background:var(--sf-inset);color:var(--sf-text)}
+.pledge-goal>span,.pledge-goal strong,.streak-speed strong,.pledge-signature>strong,.pledge-signature>svg,.completion-stats strong{color:var(--sf-text)}
+.pledge-app+.pledge-app,.pledge-signature,.ranking-row,.preference-toggle{border-color:var(--sf-border)}
+.pledge-card .small-pill{background:var(--sf-inset);color:var(--sf-text)}
+.xp-label,.pro-label,.inventory-status,.quest-done{background:var(--sf-inset);color:var(--sf-text)}
+/* Azure denotes selection; it never carries pale text or pale icons. */
+.flow-tabs{background:var(--sf-inset)}
+.flow-tabs>button{background:transparent;color:var(--sf-secondary)}
+.flow-tabs>button[aria-pressed=true],.tier-options [aria-pressed=true],.duration-options button[aria-pressed=true],.day-presets button[aria-pressed=true],.day-options button[aria-pressed=true],.commitment-days input:checked+span,.intent-option.selected,.intent-option[aria-pressed=true]{background:var(--sf-accent);color:var(--sf-text);border-color:var(--sf-accent-strong)}
+.flow-tabs>.button.secondary{background:var(--sf-surface);color:var(--sf-text)}
+.intent-option{background:var(--sf-surface);color:var(--sf-text);border:1px solid var(--sf-border)}
+.duration-options button,.tier-options .button,.language-choice{color:var(--sf-secondary)}
+.beast-control button,.beast-control button[aria-pressed=true]{background:var(--sf-inset);color:var(--sf-text);border:1px solid var(--sf-border)}
+.beast-control button[aria-pressed=true]{background:var(--sf-accent);border-color:var(--sf-accent-strong)}
+.beast-note{color:var(--sf-secondary)}
+.mobile-nav button,.mobile-nav button .nav-icon{color:#d1d3d5;background:transparent}
+.mobile-nav button.active{background:var(--sf-accent);color:var(--sf-text)}
+.mobile-nav button.active .nav-icon{background:transparent;color:var(--sf-text)}
+.mobile-nav button svg{width:22px;height:22px;stroke-width:1.8}
+/* Progress and semantic results use dark color on a pale surface. */
+progress,progress::-webkit-progress-bar,.hatch-progress{background:var(--sf-inset)}
+progress{accent-color:var(--sf-accent-strong)}
+progress::-webkit-progress-value,.hatch-progress>span,.tile-progress i.filled,.focus-progress-row .tile-progress i.filled{background:var(--sf-accent-strong)}
+.daily-bar{background:#c8dceb}.chart-day.selected .daily-bar{background:var(--sf-accent-strong)}
+.calendar-day{background:var(--sf-inset);color:var(--sf-secondary)}
+.calendar-day.kept,.ranking-row.is-me,.preference-toggle[aria-pressed=true]>span:last-child{background:var(--sf-success-soft);color:var(--sf-success)}
+.calendar-day.missed{background:var(--sf-danger-soft);color:var(--sf-danger)}
+.calendar-day.today{background:var(--sf-action);color:var(--sf-on-strong)}
+.promotion-line{color:var(--sf-success)}
+.flow-note,.flow-note.blue,.blue-insight{background:var(--sf-inset);color:var(--sf-text)}
+.flow-note.peach,.status-message.peach{background:var(--sf-danger-soft);color:var(--sf-danger)}
+.flow-note .text-button{color:inherit}
+.flow-note.mint,.status-message.mint{background:var(--sf-success-soft);color:var(--sf-success)}
+.blue-insight h3,.blue-insight em,.blue-insight p,.blue-insight>span{color:var(--sf-text)}
+/* Consistent form and inventory treatment. */
+.scope-field,.inventory-row,.commitment-option,.commitment-option.is-selected{border-color:var(--sf-border)}
+.commitment-option,.commitment-option.is-selected,.form-field input,.form-field select,.form-field textarea,.flow-form input,.flow-form select,.flow-form textarea{background:var(--sf-inset);color:var(--sf-text)}
+.scope-field input,.check-row input{accent-color:var(--sf-action)}
+.form-field input[type=range]{accent-color:var(--sf-accent-strong)}
+.flow-form input[type=email]{text-transform:none;letter-spacing:0;font-size:16px}
+.flow-form input[type=checkbox],.flow-form input[type=radio]{width:20px;height:20px;min-height:20px;padding:0;letter-spacing:0;flex-shrink:0}
+.scope-field .scope-modes input{margin:0}
+.form-field input::placeholder,.form-field textarea::placeholder,.flow-form input::placeholder{color:var(--sf-secondary);opacity:1}
+.form-error{color:var(--sf-danger)}
+.focus-scope{color:var(--sf-text)}
+/* Focus is the sole dark environment. Its sheet shares the regular card system. */
+.device.focus-mode{background:var(--sf-focus)}
+.focus-mode .status-bar,.focus-mode .app-scroll{background:transparent;color:var(--sf-on-strong)}
+.focus-greeting,.timer-value,.focus-pill,.focus-back{color:var(--sf-on-strong)}
+.focus-pill{background:#ffffff16}.focus-pill svg{background:#ffffff18;color:var(--sf-on-strong)}
+.focus-sheet,.beast-active .focus-sheet{background:var(--sf-surface);color:var(--sf-text)}
+.focus-sheet .timer-actions .button{background:var(--sf-action);color:var(--sf-on-strong)}
+.focus-sheet .timer-actions .button.secondary{background:var(--sf-inset);color:var(--sf-text)}
+.focus-sheet .tile-progress i{background:#ccd9e2}
+.focus-sheet .duration-options button{border-color:var(--sf-border)}
+.focus-message p,.focus-sheet-top,.focus-progress-row span{color:var(--sf-secondary)}
+.focus-sheet-top svg{color:var(--sf-accent-strong)}
+.completion-check{color:var(--sf-on-strong);background:#ffffff15;border-color:#ffffff55}
+/* Outside-app examples use the same materials as the product. */
+.widget-preview.coral,.widget-preview.lavender,.notification-preview{background:var(--sf-surface);color:var(--sf-text);border:1px solid var(--sf-border)}
+.widget-preview p,.notification-preview small{color:var(--sf-secondary)}
+.mechanic-row>svg,.mechanic-row:nth-of-type(2)>svg,.mechanic-row:nth-of-type(3)>svg{background:var(--sf-inset);color:var(--sf-accent-strong)}
+.flow-immersive .header-xp{display:none}
+.destination-row[hidden]{display:none!important}
+@media(max-width:374px){.header-streak,.header-xp{font-size:12px;padding:8px 10px}}
+
+.tier-options .button[aria-pressed=true],.flow-tabs>.button.secondary[aria-pressed=true]{background:var(--sf-accent);color:var(--sf-text);border-color:var(--sf-text)}

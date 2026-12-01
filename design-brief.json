@@ -267,5 +267,105 @@
       "Final desktop visual review, no browser warning/error logs; viewport reset"
     ],
     "baselineArchive": "archive/before-navigation-audit.html"
+  },
+  "mirroringCoverageRevision": {
+    "date": "2026-12-01",
+    "galleryEntry": "index.html",
+    "interactiveApp": "app.html",
+    "beforeStates": 31,
+    "afterStates": 88,
+    "featureGroups": 9,
+    "observed": [
+      "Welcome and Apple/Google sign in",
+      "Advertising tracking rationale and iOS prompt",
+      "Annual/monthly Pro paywall and free continuation",
+      "Screen Time reminder introduction and iOS notification prompt",
+      "Home commitments, signature, weekly days, permission-off banner",
+      "Commitment configuration: openings per day, minutes per opening, weekdays",
+      "Screen Time permission prompt and denied state",
+      "Streak eligibility: measured usage below daily goal and commitments kept to end of day",
+      "Bronze/Silver league navigation, XP/minutes/streak, promotion zone",
+      "Friends empty state and existing Study Buddies group",
+      "Group current/previous week tabs and code entry",
+      "Daily login egg reward, rarity R13, 78 flames and 26 XP",
+      "Incubation 18/60 flames, baseline 1 flame/hour; streak controls flame rate",
+      "Egg rarity tiers, collection tabs, max 20 eggs, Present egg conditions",
+      "Profile settings, language choices and daily target configuration"
+    ],
+    "changes": [
+      "Commitment numbers and daily target visible on Home",
+      "Removed in-app notification bell and inbox",
+      "Daily streak history and incubation speed",
+      "Designed app shield and intentional-open edge cases",
+      "Full onboarding, Pro, permissions and reminders coverage",
+      "Restored competitive individual and group leaderboards",
+      "Added egg reward, storage, switching, collection and trait states",
+      "Added vector app icon and embedded favicon",
+      "Gallery iframe forms enabled; independent sample state per phone"
+    ],
+    "verification": [
+      "88 preview states rendered with headings",
+      "Commitment edit saves 8 openings/day and 12 minutes/opening",
+      "Group code FOCUS25 resolves and joins isolated sample group",
+      "Intent selection continues to allowed usage state",
+      "Welcome -> sign in -> tracking -> Pro navigation works",
+      "Beast running state has no pause/stop buttons",
+      "Schedule and chart 12 assertions pass",
+      "Focus completion preserves daily streak and time-based flame progress",
+      "Gallery at 683px has no horizontal overflow; no notification inbox"
+    ],
+    "limits": [
+      "Real application shielding not activated: iPhone Screen Time permission was off",
+      "Shield states and additional edge cases are proposed designs, marked in gallery",
+      "Browser prototype does not authenticate, charge subscriptions, control iOS, or sync social backend"
+    ]
+  },
+  "hungFeedbackRevision": {
+    "date": "2026-12-01",
+    "screens": 148,
+    "flows": 10,
+    "comparisonPairs": 14,
+    "baseline": "archive/before-hung-feedback.html — prior 88-state HTML design, not native app screenshots",
+    "coverage": [
+      "quiz and streak/XP/league introduction",
+      "revoked permission recovery",
+      "specific/all application scopes with allowlist for schedules and sessions",
+      "Home XP, daily quest, protected time and active session",
+      "bounded focus break; Pro-only Beast",
+      "second shield confirmation",
+      "egg inventory, preserved individual progress, hatch reveal, owl traits and main owl",
+      "five league tiers and weekly outcomes",
+      "social feature flag and email partner states",
+      "trial, membership, restore, legal placeholders and feedback",
+      "loading, offline, errors, update, widgets and system notification examples",
+      "category selection with app union and allowlist precedence",
+      "active scheduled block card, bounded break and single-occurrence cancellation"
+    ],
+    "limitations": [
+      "Native permissions, authentication, purchases, emails and blocking remain UI previews",
+      "Gold/Platinum/Diamond labels are proposed; only Bronze/Silver were observed",
+      "Legal text is a clearly labeled layout placeholder"
+    ],
+    "pendingContent": [
+      "Official Terms/Privacy copy",
+      "Confirm the names of Gold/Platinum/Diamond tiers against the native product"
+    ]
+  },
+  "colorRevision": {
+    "source": "https://www.figma.com/design/8SKcFEITuLYrFMzvuM7F5p",
+    "method": "Read Style Guides labels in the user’s signed-in native Figma app",
+    "userCorrections": [
+      "Use one consistent surface and contrast hierarchy; remove lavender pet card and multicolored header chips",
+      "Keep Figma black #141517 for navigation, primary buttons, text and icons"
+    ],
+    "tokens": "theme.css",
+    "verifiedPalette": {
+      "black": "#141517",
+      "azure": "#9CCAF4",
+      "turquoise": "#79D6C3",
+      "periwinkle": "#B9BFFF",
+      "coral": "#FF9E90",
+      "peach": "#F8D5A0"
+    }
   }
 }
