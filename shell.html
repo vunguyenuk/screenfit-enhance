@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#c3d9ee">
+  <meta name="description" content="ScreenFit — bản thiết kế mobile theo hệ giao diện Sleepyal.">
+  <title>ScreenFit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='19' fill='%2317191b'/%3E%3Cpath d='M36 10 18 35h14l-4 19 19-27H33z' fill='%23d0e4f2'/%3E%3C/svg%3E">
+  <!-- STYLES -->
+</head>
+<body>
+  <!-- ICONS -->
+  <div class="presentation-brand" aria-hidden="true"><span class="presentation-mark">sf.</span><span>screenfit<span class="presentation-sub">Mobile experience</span></span></div>
+  <div class="device" data-screen="home">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><i class="dynamic-island"></i><div class="status-icons"><svg viewBox="0 0 18 14"><rect x="1" y="9" width="3" height="4" rx=".7"/><rect x="5" y="6" width="3" height="7" rx=".7"/><rect x="9" y="3" width="3" height="10" rx=".7"/><rect x="13" y="0" width="3" height="13" rx=".7"/></svg><svg viewBox="0 0 18 14"><path d="M1 4c5-4 11-4 16 0M4 7c3-2.5 7-2.5 10 0M7 10c1.4-1 2.6-1 4 0"/><circle cx="9" cy="12.3" r=".8" fill="currentColor" stroke="none"/></svg><span class="battery"><i></i></span></div></div>
+    <div class="app-scroll" id="app-scroll">
+      <header class="app-header"><button class="profile-button" id="profile-button" data-action="navigate" data-route="profile" aria-label="Mở trang cá nhân"></button><button class="notification-button" id="notification-button" data-action="notifications" aria-label="Xem thông báo"><svg aria-hidden="true"><use href="#i-bell"></use></svg></button></header>
+      <main id="page" tabindex="-1"></main>
+      <footer class="app-footer"><span>ScreenFit · Dành thêm thời gian cho bạn.</span><span>Bản trải nghiệm · Dữ liệu trên trình duyệt</span></footer>
+    </div>
+    <div class="nav-fade"></div>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Điều hướng chính"></nav>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </div>
+  <div class="presentation-note" aria-hidden="true"><span>ScreenFit</span><i></i><span>Sleepyal design language</span></div>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title"><form id="dialog-form"><div id="dialog-content"></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>Bật JavaScript để thử giao diện ScreenFit.</p></noscript>
+  <!-- APP -->
+</body>
+</html>

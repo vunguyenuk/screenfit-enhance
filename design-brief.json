@@ -1,0 +1,271 @@
+{
+  "project": "ScreenFit — Sleepyal-inspired redesign",
+  "status": "revised_mobile_prototype_verified",
+  "requestedDeliverable": "Local index.html with interactive ScreenFit redesign, per updated user request",
+  "recoveredFrom": {
+    "chatTitle": "Thiết kế lại UI Screenfit",
+    "chatUrl": "https://claude.ai/chat/ac23f186-5e98-4f96-aa06-bd91dd9f1ba4",
+    "originalRequest": "Use Sleepyal's design language to redesign ScreenFit. Audit the live app with iPhone Mirroring. Do not reuse the old ScreenFit UI.",
+    "claudeStoppedBecause": "Usage credits exhausted while auditing the app; no local design files had been created."
+  },
+  "reference": {
+    "url": "https://www.figma.com/design/8SKcFEITuLYrFMzvuM7F5p/Sleepyal---Activity-and-Sleep-Tracker-App-UI-Kit?node-id=5-1587",
+    "source": "Claude's previously captured screenshots reviewed in the Claude desktop conversation",
+    "directConnectorAccess": "Denied: connected Figma account lacks edit access to the reference file",
+    "visualDirection": [
+      "Pale sky blue fading to warm cream backgrounds",
+      "White rounded cards with quiet warm-gray inner surfaces",
+      "Large SF Pro Display headings with gray and black emphasis",
+      "Black primary buttons and floating black bottom navigation",
+      "Pastel blue, mint, peach, and lilac accents",
+      "Generous spacing and readable information hierarchy"
+    ],
+    "screenMappings": {
+      "home": "2698:16184",
+      "goals": "2698:16456",
+      "insights": "2698:16527",
+      "schedule": "2698:16776",
+      "focus": "2698:18938"
+    },
+    "alignmentMethod": "Visual comparison to the original screenshots displayed in the existing Claude conversation; style metrics were estimated from those screenshots, then verified on the local DOM. No direct Figma token export was available."
+  },
+  "audit": {
+    "method": "Live iPhone Mirroring; all six main tabs inspected",
+    "screens": [
+      {
+        "name": "Trang chủ",
+        "observed": [
+          "Profile",
+          "Streak and XP",
+          "Weekly day selector",
+          "Application opening commitments",
+          "Add commitment",
+          "Signed commitment"
+        ],
+        "issues": [
+          "Commitments dominate the first viewport",
+          "App names truncate",
+          "Dense green gradient competes with content",
+          "Floating navigation overlaps lower content"
+        ]
+      },
+      {
+        "name": "Lịch",
+        "observed": [
+          "Active scheduled blocking sessions",
+          "Create scheduled session",
+          "Suggested routines with times and XP"
+        ],
+        "issues": [
+          "Empty active state lacks a clear explanation",
+          "Repeated dashed cards add visual noise",
+          "All suggested routines have equal emphasis"
+        ]
+      },
+      {
+        "name": "Thời gian",
+        "observed": [
+          "Daily screen time versus goal",
+          "Refresh",
+          "Settings",
+          "Per-app duration and progress"
+        ],
+        "issues": [
+          "Over-goal gauge says remaining 0% without explaining overage",
+          "Internal system application names appear in the list",
+          "App rows take substantial vertical space"
+        ]
+      },
+      {
+        "name": "Xếp hạng",
+        "observed": [
+          "Bronze league",
+          "League navigation",
+          "Time, streak, XP",
+          "League countdown",
+          "Leaderboard",
+          "First-session empty-state prompt"
+        ],
+        "issues": [
+          "Large trophy artwork dominates sparse content",
+          "Next action is described but has no prominent button"
+        ]
+      },
+      {
+        "name": "Thú cưng",
+        "observed": [
+          "Egg inventory",
+          "Egg rarity",
+          "Incubation illustration",
+          "Remaining incubation time and flame progress",
+          "Three-step explanation"
+        ],
+        "issues": [
+          "Incubation rules require reading long text",
+          "Illustration and supporting text use inconsistent styles"
+        ]
+      },
+      {
+        "name": "Bạn bè",
+        "observed": [
+          "Accountability partner empty state",
+          "Group leaderboard",
+          "Suggested group types",
+          "Create group",
+          "Join by invite code"
+        ],
+        "issues": [
+          "Competing add controls repeat",
+          "Suggested group names truncate",
+          "Partner and group actions lack clear priority"
+        ]
+      }
+    ]
+  },
+  "proposedScreenScope": [
+    "Trang chủ / tổng quan hôm nay",
+    "Quản lý cam kết và giới hạn ứng dụng",
+    "Lịch tập trung / trạng thái chưa có lịch",
+    "Tạo phiên theo lịch",
+    "Thời gian sử dụng / vượt mục tiêu",
+    "Xếp hạng / bắt đầu giải đấu",
+    "Thú cưng / ấp trứng",
+    "Bạn bè / chưa có người đồng hành"
+  ],
+  "constructionRequirements": [
+    "Responsive HTML/CSS with six primary destinations",
+    "Browser-local persistence for goals, schedules, commitments, progress, companions and groups",
+    "Purposeful keyboard-accessible dialogs",
+    "No real iPhone app blocking or social backend",
+    "Visual QA at mobile and desktop widths"
+  ],
+  "output": "index.html — self-contained, opens directly without a server",
+  "verification": {
+    "syntax": "node --check app.js and node --check screens.js passed",
+    "bundle": "Self-contained index.html: inline styles, JavaScript, SVG icons and profile portrait",
+    "browser": "Reused the existing user preview; no error or warning logs",
+    "viewports": [
+      {
+        "width": 320,
+        "height": 812,
+        "result": "No horizontal overflow; 294px navigation stays within screen"
+      },
+      {
+        "width": 390,
+        "height": 884,
+        "result": "32px heading, 78px two-line heading, 16px gutters; reference composition checked visually"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "result": "Same 390:884 mobile aspect ratio, scaled to fit; no desktop sidebar or grid"
+      }
+    ],
+    "flows": [
+      "Six primary destinations render",
+      "Three home tabs render and support keyboard navigation",
+      "Create a suggested schedule and read enabled state",
+      "Edit app opening limit to 8 and verify rendered value",
+      "Adjust daily goal to 135 minutes and verify dial/status",
+      "Choose historical demo days and verify different durations",
+      "Run a real five-minute focus session across navigation and reload",
+      "Timer completed with 5 focus minutes, 5 XP and a one-day streak"
+    ],
+    "limits": [
+      "iOS blocking and live Screen Time data require a native app",
+      "Groups remain browser-local",
+      "Visual styles are reconstructed from the supplied reference screenshots, not exported Figma tokens"
+    ]
+  },
+  "revision": {
+    "trigger": "User rejected the first HTML version as visually dissimilar to Figma",
+    "changes": [
+      "Rebuilt as a mobile app at every viewport, preserving the phone aspect ratio on desktop",
+      "Restored avatar/bell header, mixed gray/ink 32px heading, and 3 home tabs",
+      "Recreated compact three-stat row, narrow pale-blue bars, white cards and black pill navigation with individual round icon backgrounds",
+      "Recreated blue goal dial, gradient insight card, rounded schedule rows and dark focus scene with white lower sheet",
+      "Removed the earlier sidebar, wide dashboard grid and decorative hero globe"
+    ],
+    "viewportChecks": [
+      320,
+      390,
+      1440
+    ],
+    "referenceDifferences": [
+      "ScreenFit retains six main destinations; Sleepyal reference has five",
+      "Copy and task data are adapted to ScreenFit",
+      "Avatar is a sample stock portrait; egg/medal/owl are original SVG assets"
+    ]
+  },
+  "uxRevision": {
+    "request": "Improve UX/UI while preserving the Sleepyal mobile direction",
+    "changes": [
+      "Explicit focus start action, duration selection and completion summary with actual rewards",
+      "Always-visible labels on six navigation items; larger controls and clearer secondary text",
+      "Interactive seven-day sample chart with matching usage detail",
+      "Conditional app-limit controls, numeric steppers and per-app usage meters",
+      "Weekly schedule conflict checks including overnight and Sunday rollover; duration hints and day presets",
+      "Editable local groups and companions, clear empty states and undo after deletion",
+      "Route scroll restoration and keyboard focus handling"
+    ],
+    "verified": [
+      "12 schedule and chart data assertions passed",
+      "Completion state, rewards and next-action assertions passed",
+      "Browser: chart selection and detail agree; conditional limits and numeric increment work",
+      "Browser: overnight schedule displays duration and next-day status; overlapping creation is rejected",
+      "Browser: group rename, group deletion/undo and companion deletion/undo work",
+      "Browser: custom day selection clears weekday preset state",
+      "320px visual review and desktop phone preview passed; viewport override reset",
+      "No browser error or warning logs after final reload"
+    ],
+    "baselineArchive": "archive/sleepyal-v2-before-ux.html"
+  },
+  "navigationAudit": {
+    "basis": "Product tasks and current feature maturity; no usage analytics available",
+    "primary": [
+      "Hôm nay",
+      "Kế hoạch",
+      "Thống kê",
+      "Cá nhân"
+    ],
+    "hierarchy": {
+      "Hôm nay": [
+        "Start or return to focus",
+        "Daily overview",
+        "Contextual shortcuts"
+      ],
+      "Kế hoạch": [
+        "Application commitments",
+        "Focus schedules"
+      ],
+      "Thống kê": [
+        "Usage detail",
+        "Daily usage goal"
+      ],
+      "Cá nhân": [
+        "Pet",
+        "Achievements",
+        "Friends and groups",
+        "Personal information"
+      ]
+    },
+    "changes": [
+      "Reduced six bottom destinations to four",
+      "Removed three secondary home tabs",
+      "Renamed personal-only ranking entry to Thành tích",
+      "Retained old pet, league and friends deep links",
+      "Added secondary route back controls, separate titles and parent navigation states"
+    ],
+    "verified": [
+      "All four primary destinations and five secondary destinations render",
+      "Commitments editing and goal form remain reachable",
+      "Secondary routes keep the correct primary item selected",
+      "Back controls return to source screen, including home shortcuts",
+      "Friends deep link works after reload",
+      "Focus returns to pet and preserves original back destination",
+      "320px navigation targets measure 68.25 by 60 CSS pixels",
+      "Final desktop visual review, no browser warning/error logs; viewport reset"
+    ],
+    "baselineArchive": "archive/before-navigation-audit.html"
+  }
+}

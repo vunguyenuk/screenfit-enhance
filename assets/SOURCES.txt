@@ -1,0 +1,4 @@
+Reference UI: Sleepyal Activity and Sleep Tracker UI Kit, Figma file 8SKcFEITuLYrFMzvuM7F5p. Screens visually reviewed through the existing Claude conversation.
+Icons: lucide-static 0.468.0, ISC license; original SVG files retain license comments.
+Avatar stock photo: https://images.unsplash.com/photo-1494790108377-be9c29b29330 (Unsplash). Used as a sample profile portrait, not the actual user.
+Egg, medal and owl: original editable SVG artwork in screens.js.
