@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ScreenFit · Toàn bộ màn hình</title>
+  <!-- GALLERY_STYLES -->
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="#top"><span class="brand-mark">sf.</span><span>ScreenFit</span><small id="total-count"></small></a>
+    <nav id="group-nav" aria-label="Nhóm màn hình"></nav>
+    <label class="zoom" for="screen-size">Cỡ <input id="screen-size" type="range" min=".4" max="1" step=".02" value=".72"><output id="size-value" for="screen-size">72%</output></label>
+  </div></header>
+  <main id="top">
+    <div class="intro"><h1>Toàn bộ màn hình ScreenFit</h1><p>Các màn hình, trạng thái và hộp thoại từ bản trải nghiệm hiện tại. Dựng bằng HTML/CSS, không dùng ảnh chụp màn hình. Có thể cuộn và thao tác trong từng khung điện thoại.</p><div class="intro-meta"><span id="inventory-count"></span><span>Dữ liệu minh họa · Mỗi khung hoạt động độc lập</span><a href="app.html">Mở bản trải nghiệm</a></div></div>
+    <div id="screen-groups"></div>
+  </main>
+  <script id="screenfit-source" type="application/json"><!-- APP_SOURCE --></script>
+  <!-- GALLERY_SCRIPT -->
+</body>
+</html>

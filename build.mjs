@@ -13,5 +13,6 @@ for(const name of (await readdir(new URL('assets/icons/',base))).filter(n=>n.end
 html=html.replace('<!-- STYLES -->',()=>`<style id="screenfit-styles">\n${css}\n</style>`);
 html=html.replace('<!-- ICONS -->',()=>`<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">${symbols.join('')}</svg>`);
 html=html.replace('<!-- APP -->',()=>`<script id="screenfit-app">\n${ux}\n${views}\n${js}\n</script>`);
-await writeFile(new URL('index.html',base),html);
-console.log('Built self-contained index.html — no server or installation needed.');
+await writeFile(new URL('app.html',base),html);
+console.log('Built self-contained app.html — no server or installation needed.');
+await import('./build-gallery.mjs');
