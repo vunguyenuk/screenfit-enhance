@@ -1,10 +1,13 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const base=new URL('./',import.meta.url);
 const [shell,css,js,app,inventory]=await Promise.all(['gallery-shell.html','gallery.css','gallery.js','app.html','screen-inventory.js'].map(file=>readFile(new URL(file,base),'utf8')));
+const nativeApp=await readFile(new URL('native-app.html',base),'utf8');
+const nativeInventory=await readFile(new URL('native-inventory.js',base),'utf8');
+const nativeComparisons=await readFile(new URL('native-comparisons.js',base),'utf8');
 const reviewInventory=await readFile(new URL('review-inventory.js',base),'utf8');
 const beforeApp=await readFile(new URL('archive/before-hung-feedback.html',base),'utf8');
 const beforeInventory=(await readFile(new URL('archive/before-hung-inventory.js',base),'utf8')).replace('const SCREENFIT_GROUPS=','const BEFORE_GROUPS=');
 const encoded=JSON.stringify(app).replaceAll('<','\\u003c');
-const html=shell.replace('<!-- GALLERY_STYLES -->',()=>'<style>\n'+css+'\n</style>').replace('<!-- APP_SOURCE -->',()=>encoded).replace('<!-- BEFORE_SOURCE -->',()=>JSON.stringify(beforeApp).replaceAll('<','\\u003c')).replace('<!-- GALLERY_SCRIPT -->',()=>'<script>\n'+inventory+'\n'+reviewInventory+'\n'+beforeInventory+'\n'+js+'\n</script>');
+const html=shell.replace('<!-- GALLERY_STYLES -->',()=>'<style>\n'+css+'\n</style>').replace('<!-- APP_SOURCE -->',()=>encoded).replace('<!-- NATIVE_SOURCE -->',()=>JSON.stringify(nativeApp).replaceAll('<','\\u003c')).replace('<!-- BEFORE_SOURCE -->',()=>JSON.stringify(beforeApp).replaceAll('<','\\u003c')).replace('<!-- GALLERY_SCRIPT -->',()=>'<script>\n'+inventory+'\n'+reviewInventory+'\n'+nativeInventory+'\n'+nativeComparisons+'\n'+beforeInventory+'\n'+js+'\n</script>');
 await Promise.all(['index.html','screens.html'].map(file=>writeFile(new URL(file,base),html)));
 console.log('Built index.html and screens.html ('+Math.round(Buffer.byteLength(html)/1024)+' KB) — self-contained screen gallery.');

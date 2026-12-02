@@ -10,15 +10,16 @@
 <body>
   <header class="top"><div class="top-inner">
     <a class="brand" href="#top"><span class="brand-mark">sf.</span><span>ScreenFit</span><small id="total-count"></small></a>
-    <nav id="group-nav" aria-label="Nhóm màn hình"></nav>
-    <label class="zoom" for="screen-size">Cỡ <input id="screen-size" type="range" min=".4" max="1" step=".02" value=".72"><output id="size-value" for="screen-size">72%</output></label>
+    <nav id="app-compare-nav" aria-label="Luồng đối chiếu app hiện tại và thiết kế mới"></nav><nav id="group-nav" aria-label="Nhóm màn hình thiết kế mới" hidden></nav><nav id="native-nav" aria-label="Nhóm màn hình app hiện tại" hidden></nav>
+    <label class="zoom" for="screen-size">Cỡ <input id="screen-size" type="range" min=".4" max="1.24" step=".02" value=".72"><output id="size-value" for="screen-size">72%</output></label>
   </div></header>
   <main id="top">
     <div class="intro"><h1>Toàn bộ luồng ScreenFit</h1><p>Từ lần mở đầu tiên đến giữ cam kết mỗi ngày. Màn hình đã đối chiếu iPhone và phần bổ sung theo feedback được ghi riêng. Từng khung là giao diện thật, có thể cuộn và thao tác.</p><div class="intro-meta"><span id="inventory-count"></span><span>Đối chiếu iPhone · 01/12/2026</span><a href="app.html">Mở bản trải nghiệm</a></div><div class="evidence-legend"><span class="evidence observed">Đã đối chiếu iPhone</span><span class="evidence feedback">Bổ sung theo feedback</span><span class="evidence edge">Trường hợp bổ sung</span></div></div>
-    <div class="review-modes" role="group" aria-label="Chế độ xem"><button data-review-mode="all" aria-pressed="true">Toàn bộ màn hình</button><button data-review-mode="compare" aria-pressed="false">Trước / Sau theo tính năng</button></div><div class="palette-strip" aria-label="Bảng màu Sleepyal"><span><i style="background:#9ccaf4"></i>Azure</span><span><i style="background:#79d6c3"></i>Turquoise</span><span><i style="background:#ff9e90"></i>Coral</span><span><i style="background:#b9bfff"></i>Periwinkle</span><span><i style="background:#f8d5a0"></i>Peach</span><a href="https://www.figma.com/design/8SKcFEITuLYrFMzvuM7F5p/Sleepyal---Activity-and-Sleep-Tracker-App-UI-Kit?node-id=2698-20932">Nguồn màu Figma</a></div><div id="screen-groups"></div><div id="comparison-groups" hidden></div>
+    <div class="review-modes" role="group" aria-label="Chế độ xem"><button data-review-mode="app-compare" aria-pressed="true">App hiện tại / Thiết kế mới</button><button data-review-mode="native" aria-pressed="false">App hiện tại · HTML</button><button data-review-mode="all" aria-pressed="false">Thiết kế mới</button><button data-review-mode="compare" aria-pressed="false">Lịch sử thiết kế</button></div><div class="palette-strip" aria-label="Bảng màu Sleepyal"><span><i style="background:#9ccaf4"></i>Azure</span><span><i style="background:#79d6c3"></i>Turquoise</span><span><i style="background:#ff9e90"></i>Coral</span><span><i style="background:#b9bfff"></i>Periwinkle</span><span><i style="background:#f8d5a0"></i>Peach</span><a href="https://www.figma.com/design/8SKcFEITuLYrFMzvuM7F5p/Sleepyal---Activity-and-Sleep-Tracker-App-UI-Kit?node-id=2698-20932">Nguồn màu Figma</a></div><div id="app-comparison-groups"></div><div id="native-screen-groups" hidden></div><div id="screen-groups" hidden></div><div id="comparison-groups" hidden></div>
   </main>
   <script id="screenfit-source" type="application/json"><!-- APP_SOURCE --></script>
   <script id="screenfit-before-source" type="application/json"><!-- BEFORE_SOURCE --></script>
+  <script id="screenfit-native-source" type="application/json"><!-- NATIVE_SOURCE --></script>
   <!-- GALLERY_SCRIPT -->
 </body>
 </html>

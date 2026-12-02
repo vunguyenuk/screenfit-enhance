@@ -367,5 +367,70 @@
       "coral": "#FF9E90",
       "peach": "#F8D5A0"
     }
+  },
+  "currentNativeAppHTML": {
+    "date": "2026-12-01",
+    "entry": "index.html#native-home",
+    "standalone": "native-app.html",
+    "screens": 50,
+    "groups": 8,
+    "implementation": "Native app reconstruction in HTML/CSS/inline SVG. No captured images used. Artwork redrawn; not pixel-identical to native illustration assets.",
+    "sourceFiles": [
+      "native-inventory.js",
+      "native-app.js",
+      "native.css",
+      "native-shell.html"
+    ],
+    "verification": [
+      "All 50 live iframe states rendered headings",
+      "Commitment menu changes opening count",
+      "Empty schedule name disables Save",
+      "Named schedule can be saved inside isolated HTML frame",
+      "Native / redesign / prior-design comparison modes switch correctly",
+      "No bitmap, img, image or data:image element in native document"
+    ],
+    "observedNow": [
+      "Home weekly/monthly calendar and signed empty commitment",
+      "New commitment, count/minutes menus and Screen Time denial",
+      "Quick block session and empty Block List",
+      "Schedule form, time picker, specific/all, allowlist and all-app warning",
+      "Usage permission-off and daily goal config",
+      "Bronze/Silver and weekly stay-in-Bronze result",
+      "Incubator, five egg rarity tiers, empty owls, traits 0/35 and traits help",
+      "Friends, email partner, Study Buddies leaderboard and share sheet",
+      "Profile, feedback, language, notifications-off, annual Pro paywall"
+    ],
+    "earlierObservation": "Onboarding and the other rows explicitly labeled earlier rely on observations already captured in this working session; onboarding copy/layout is approximate.",
+    "pending": [
+      "Screen Time system picker and actual shield",
+      "Higher league tiers not accessible to current account",
+      "Hatching, owned owl detail and main-owl selection without a hatched owl",
+      "Account signout/deletion completion",
+      "Purchase/restore/web checkout result",
+      "Destination legal pages"
+    ],
+    "nativeCopyDiscrepancy": "Pet introduction says 7 random traits; traits help says 8, and says traits selected when egg is created. Native reconstruction preserves the observed discrepancy."
+  },
+  "nativeRedesignComparison": {
+    "entry": "index.html#vs",
+    "reference": "https://dopafit-compare-version.vercel.app/",
+    "defaultView": true,
+    "nativeRows": 50,
+    "distinctRedesignedMatches": 46,
+    "remainingRedesignedStates": 102,
+    "flows": 8,
+    "implementation": "Interactive HTML frames, current app left and redesign right. No screenshots. Existing native, redesign and earlier-design history modes retained.",
+    "mapping": "native-comparisons.js",
+    "disclosedGaps": [
+      "No redesigned all-apps schedule confirmation",
+      "No dedicated redesigned league loading view",
+      "Trait filters and 0/35 grid not yet equivalent",
+      "Native trait help says 8 while introduction says 7"
+    ],
+    "validation": [
+      "Comparison mapping covers all 50 native states and all 148 redesigned states",
+      "Six test scripts passed",
+      "Browser: default mode, unique anchors, isolated Home interaction, four review modes, narrow and desktop alignment, no page overflow or console errors"
+    ]
   }
 }

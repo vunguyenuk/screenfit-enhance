@@ -24,5 +24,8 @@ html=html.replace('<!-- STYLES -->',()=>`<style id="screenfit-styles">\n${css}\n
 html=html.replace('<!-- ICONS -->',()=>`<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">${symbols.join('')}</svg>`);
 html=html.replace('<!-- APP -->',()=>`<script id="screenfit-app">\n${ux}\n${views}\n${flows}\n${review}\n${previews}\n${js}\n</script>`);
 await writeFile(new URL('app.html',base),html);
+const [nativeShell,nativeCss,nativeJs]=await Promise.all(['native-shell.html','native.css','native-app.js'].map(file=>readFile(new URL(file,base),'utf8')));
+const nativeHTML=nativeShell.replace('<!-- NATIVE_CSS -->',()=>'<style>'+nativeCss+'</style>').replace('<!-- NATIVE_ICONS -->',()=>`<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">${symbols.join('')}</svg>`).replace('<!-- NATIVE_JS -->',()=>'<script>'+nativeJs+'</script>');
+await writeFile(new URL('native-app.html',base),nativeHTML);
 console.log('Built self-contained app.html — no server or installation needed.');
 await import('./build-gallery.mjs');
